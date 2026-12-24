@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<body>
+    
+<form onsubmit="return validateForm()">
+
+    <input type="text" id="username" placeholder="Enter name">
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("username").value;
+
+    if (name == "") {
+        alert("Name is required");
+        return false;
+    }
+
+    alert("Form submitted successfully");
+    return true;
+}
+</script>
+
+</body>
+</html>

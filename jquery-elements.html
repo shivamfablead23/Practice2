@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Practice</title>
+
+<style>
+    body {
+        margin: 5% 0px 0px 20%;
+    }
+
+    #main {
+        height: 300px;
+        width: 200px;
+        border: 2px solid black;
+        background-color: black;
+        margin-left: 180px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 10px;
+        background-color: greenyellow;
+        border: none;
+        margin: 5px;
+        color: blue;
+        border-radius: 10px;
+        margin-right: 20px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    input {
+        padding: 10px;
+        margin: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+    <div id="main"></div>
+
+
+    <button id="btn1">Hide</button>
+    <button id="btn2">Show</button>
+    <button id="btn3">BOTH</button>
+    <button id="btn4">Slide Up</button>
+    <button id="btn5">Slide Down</button>
+    <button id="btn6">Slide Toggle</button>
+    <button id="btn7">Stop</button> 
+    <button id="btn8">HTML</button>
+    <button id="btn9">TEXT</button>
+    <input type="text" id="name" placeholder="Enter Name">
+    <button id="btn10">GET VALUE</button>
+    <button id="btn11">SET VALUE</button>
+    <a id="link" href="https://google.com">Google Link</a>
+    <button id="btn12">Change Link</button>
+    <ul id="list">
+        <li>Apple</li>
+    </ul>
+
+    <button id="btn13">Append</button>
+    <button id="btn14">Remove</button>
+    <button id="btn15">ON EVENT</button>
+    <button id="btn16">OFF EVENT</button>
+
+    <p id="result">Click ON EVENT button</p>
+    <p id="result1">Click off EVENT button</p>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+
+    $(document).ready(function() {
+
+        // 1. HIDE
+        $('#btn1').click(function() {
+            $('#main').hide();
+        });
+
+        // 2. SHOW
+        $('#btn2').click(function() {
+            $('#main').show();
+        });
+
+        // 3. TOGGLE
+        $('#btn3').click(function() {
+            $('#main').toggle(500);
+        });
+
+        // 4. SLIDE UP
+        $('#btn4').click(function() {
+            $('#main').slideUp();
+        });
+
+        // 5. SLIDE DOWN
+        $('#btn5').click(function() {
+            $('#main').slideDown();
+        });
+
+        // 6. SLIDE TOGGLE
+        $('#btn6').click(function() {
+            $('#main').slideToggle(6000);
+        });
+
+        // 7. STOP
+        $('#btn7').click(function() {
+            $('#main').stop();
+        });
+
+
+        // 8. HTML
+        $('#btn8').click(function() {
+            $('#main').html("<h2 style='color:white'>Hello HTML</h2>");
+        });
+
+
+        // 9. TEXT
+        $('#btn9').click(function() {
+            $('#main').text("Hello jQuery Text");
+        });
+
+
+        // 10. GET VALUE
+        $('#btn10').click(function() {
+
+            let name = $('#name').val();
+
+            alert(name);
+
+        });
+
+
+        // 11. SET VALUE
+        $('#btn11').click(function() {
+
+            $('#name').val("Rahul");
+
+        });
+
+
+        // 12. ATTR
+        $('#btn12').click(function() {
+
+            $('#link').attr("href", "https://www.youtube.com");
+
+            $('#link').text("YouTube Link");
+
+        });
+
+
+        // 13. APPEND
+        $('#btn13').click(function() {
+
+            $('#list').append("<li>New Item</li>");
+
+        });
+
+
+        // 14. REMOVE
+        $('#btn14').click(function() {
+
+            $('#list li:last').remove();
+
+        });
+
+
+        // 15. ON EVENT
+        $('#btn15').on('click', function() {
+
+            $('#result').text("Event is ON!");
+
+        });
+
+
+        // 16. OFF EVENT
+        $('#btn16').off('click',function(){
+            alert('hh');
+            $('#result1').text("Event is OFF!");
+        });
+
+    });
+
+    </script>
+
+</body>
+</html>

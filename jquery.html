@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Learning</title>
+</head>
+<body>
+
+    <h1 id="heading">Hello World</h1>
+    <input type="text" id="demo">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $('#heading').click(function(){
+            $(this).hide()
+            console.log("hiii...")
+        });
+        $('#demo').change(function(){
+            alert($(this).val())
+        })
+    </script>
+
+</body>
+</html>

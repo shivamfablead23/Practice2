@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            padding: 10px;
+            margin: 50px;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">Click Me</button>
+    <button id="bn">Click Me</button>
+    <button id="tn">Click Me</button>
+    <button id="nn">Click Me</button>
+    <button id="ss">Click Me</button>    
+    <button id="tt">Click Me</button>
+
+<script>
+let button = document.getElementById("btn");
+
+btn.addEventListener("click", function() {
+    alert("Button clicked!");
+});
+let save = document.getElementById("bn");
+
+bn.addEventListener("dblclick", function() {
+    alert("Button double clicked!");
+});
+let add = document.getElementById("tn");
+
+tn.addEventListener("mouseover", function() {
+    alert("hover");
+});
+nn.addEventListener("mouseout", function() {
+    alert("mouseout");
+});
+ss.addEventListener("keyup", function() {
+    alert("keyup");
+});
+tt.addEventListener("keydown", function() {
+    alert("keydown");
+});
+</script>
+</body>
+</html>
