@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery AJAX Demo</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        .box { margin-top: 16px; padding: 12px; border: 1px solid #ccc; min-height: 40px; }
+    </style>
+</head>
+<body>
+    <h2>jQuery AJAX Examples</h2>
+
+    <!-- 1. $.get() -->
+    <button id="btnGet">Load Greeting ($.get)</button>
+
+    <!-- 2. serialize() + $.post() -->
+    <form id="feedbackForm" style="margin-top: 16px;">
+        <input type="text" name="username" placeholder="Your name" required>
+        <input type="text" name="message" placeholder="Your message" required>
+        <button type="submit">Send Feedback ($.post)</button>
+    </form>
+
+    <!-- 3. $.ajax() -->
+    <button id="btnAjax" style="margin-top: 16px;">Fetch JSON Status ($.ajax)</button>
+
+    <div id="result" class="box">Results will appear here...</div>
+
+    <script>
+        $(function () {
+            // 1. $.get() 
+            $('#btnGet').on('click', function () {
+                $.get('api.php', { action: 'greet', name: 'Saurav' })
+                    .done(function (data) {
+                        $('#result').html('<strong>GET:</strong> ' + data);
+                    })
+                    .fail(function () {
+                        $('#result').text('GET request failed.');
+                    });
+            });
+
+            // 2. serialize() 
+            $('#feedbackForm').on('submit', function (e) {
+                e.preventDefault(); // stop normal page reload
+
+                const formData = $(this).serialize(); // e.g. "username=Saurav&message=Hi"
+
+                $.post('api.php', formData + '&action=feedback', function (response) {
+                    $('#result').html('<strong>POST:</strong> ' + response);
+                    $('#feedbackForm')[0].reset();
+                }).fail(function () {
+                    $('#result').text('POST request failed.');
+                });
+            });
+
+            // 3. $.ajax() 
+            $('#btnAjax').on('click', function () {
+                $.ajax({
+                    url: 'api.php',
+                    type: 'POST',
+                    data: { action: 'status' },
+                    dataType: 'json',
+                    timeout: 5000,
+                    success: function (res) {
+                        $('#result').html(
+                            '<strong>AJAX JSON:</strong> ' + res.status + ' (items: ' + res.count + ')'
+                        );
+                    },
+                    error: function (xhr, status) {
+                        $('#result').text('AJAX error: ' + status + ' (' + xhr.status + ')');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

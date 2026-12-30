@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Traversing Methods</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .box {
+            border: 1px solid gray;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box" id="box1">
+        <h3>1. find()</h3>
+        <p>Hello World</p>
+        <button id="btn1">Find</button>
+    </div>
+
+    <div class="box" id="box2">
+        <h3>2. parent()</h3>
+        <p id="para">This is a paragraph.</p>
+        <button id="btn2">Parent</button>
+    </div>
+
+    <div class="box" id="box3">
+        <h3>3. closest()</h3>
+        <section>
+            <p id="para3">Nested paragraph.</p>
+        </section>
+        <button id="btn3">Closest</button>
+    </div>
+
+    <div class="box" id="box4">
+        <h3>4. siblings()</h3>
+        <p id="para4">First paragraph</p>
+        <p>Second paragraph</p>
+        <span>Third element</span>
+        <br>
+        <button id="btn4">Siblings</button>
+    </div>
+
+    <div class="box" id="box5">
+        <h3>5. each()</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+        <button id="btn5">Each</button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            // 1. find()
+            $('#btn1').click(function() {
+                $('#box1').find('p').css('color', 'red');
+            });
+
+            // 2. parent() 
+            $('#btn2').click(function() {
+                $('#para').parent().css('background', 'yellow');
+            });
+
+            // 3. closest() 
+            $('#btn3').click(function() {
+                $('#para3').closest('.box').css('background', 'lightblue');
+            });
+
+            // 4. siblings() 
+            $('#btn4').click(function() {
+                $('#para4').siblings().css('color', 'green');
+            });
+
+            // 5. each()
+            $('#btn5').click(function() {
+                $('#box5 li').each(function(index) {
+                    $(this).css('color', 'purple');
+                    console.log(index + ': ' + $(this).text());
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>

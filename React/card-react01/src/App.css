@@ -1,0 +1,16 @@
+.card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 10px;
+    background-color: #f5f5f5;
+}
+
+.card h2 {
+    color: blue;
+}
+
+.card p {
+    font-size: 18px;
+    font-weight: bold;
+}

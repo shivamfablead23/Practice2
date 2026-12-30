@@ -1,0 +1,9 @@
+loaded_h_0((function(_){var window=this;
+_.o2s=_.y("m014qd",[_.ds]);
+_.w("m014qd");
+var FxL=function(a){a.wa||(a.wa=!0,a.Sb.Ae().ka(a.ka,15).log())},GxL=class extends _.gt{static Sa(){return{service:{Sb:_.sv}}}constructor(a){super(a.Na);this.wa=!1;this.Sb=a.service.Sb;this.ka=this.Ia("W7hAGe").el();this.oa=this.Ia("ZtOxCb").el()}Qb(){this.ka.value="";super.Qb()}Ea(){FxL(this);this.Sb.Ae().ka(this.oa,3).log();this.submit()}Ba(){FxL(this)}yd(a){a=a.event;a.key==="Enter"&&(a.preventDefault?.(),this.submit())}Aa(a){a=a.event;a=a.inputType==="insertFromPaste"?a.data:null;var b=this.getSelection();
+b&&b===this.ka.value&&a!==b&&this.trigger("npkXDe")}I7(){var a=this.ka.value.length===0;a&&this.trigger("npkXDe");this.oa.setAttribute("disabled",a?"true":"false");this.oa.setAttribute("aria-disabled",a?"true":"false");this.oa.setAttribute("tabindex",a?"-1":"0")}Ca(){this.ka.value=""}getSelection(){return this.ka.selectionStart===null||this.ka.selectionEnd===null?"":this.ka.value.substring(this.ka.selectionStart,this.ka.selectionEnd)}submit(){this.ka&&this.ka.value.trim().length>0&&this.trigger("REY9L",
+this.ka.value.trim())}};GxL.prototype.$wa$Zpug7c=function(){return this.Ca};GxL.prototype.$wa$e4JwSe=function(){return this.I7};GxL.prototype.$wa$nhG30c=function(){return this.Aa};GxL.prototype.$wa$h5M12e=function(){return this.yd};GxL.prototype.$wa$VTwMI=function(){return this.Ba};GxL.prototype.$wa$HiUbje=function(){return this.Ea};GxL.prototype.$wa$k4Iseb=function(){return this.Qb};_.jt(_.o2s,GxL);
+_.x();
+}));
+// Google Inc.

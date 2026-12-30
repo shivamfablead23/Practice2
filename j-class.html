@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .tt{
+            height: 200px;
+            width: 200px;
+            background-color: black;
+            margin: 10px;
+            color: bisque;
+            text-align: center;
+        }
+        .mm{
+            background-color: chartreuse;
+            color: royalblue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Saurav is smart.</h1>    
+    <button id="btn1">click</button>
+    <div class="tt">Solid Drive <hr><hr></div>
+    <button id="btn2">click</button>
+    <script>
+
+    $('#btn1').click(function () {
+    $('h1').css('color', 'red');
+    });
+
+    $('#btn2').click(function () {
+    $('.tt').toggleClass('mm')
+    });
+
+    </script>
+</body>
+</html>
